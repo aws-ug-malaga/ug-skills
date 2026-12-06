@@ -1,0 +1,28 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -r plugins/ug-passport/skills/passport-art/scripts/requirements.txt
+      - name: Manifests are valid JSON and every plugin exists
+        run: |
+          python3 - <<'PY'
+          import json, os
+          m = json.load(open('.claude-plugin/marketplace.json'))
+          for p in m['plugins']:
+              json.load(open(os.path.join(p['source'], '.claude-plugin', 'plugin.json')))
+              assert any(os.scandir(os.path.join(p['source'], 'skills'))), p['name']
+              print('ok', p['name'])
+          PY
+      - name: ug-passport
+        run: python3 plugins/ug-passport/skills/passport-art/scripts/test_art.py
+      - name: ug-mascot
+        run: python3 plugins/ug-mascot/skills/ug-mascot/scripts/mascot.py check plugins/ug-mascot/skills/ug-mascot/examples/boqui.json
