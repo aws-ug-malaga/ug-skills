@@ -1,0 +1,29 @@
+{
+  "name": "ug-skills",
+  "owner": {
+    "name": "AWS User Group Málaga",
+    "url": "https://github.com/aws-ug-malaga"
+  },
+  "metadata": {
+    "description": "Claude Code skills for running a tech user group: mascot, merch, stickers and a points passport.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ug-mascot",
+      "source": "./plugins/ug-mascot",
+      "description": "Design a pixel-art mascot for your user group and generate merch-ready files. By Hugo (hugojm).",
+      "category": "design",
+      "author": {
+        "name": "hugojm",
+        "url": "https://github.com/hugojm"
+      }
+    },
+    {
+      "name": "ug-passport",
+      "source": "./plugins/ug-passport",
+      "description": "Points stickers and yearly passport for your user group, print-ready and for the app's 3D passport.",
+      "category": "design"
+    }
+  ]
+}

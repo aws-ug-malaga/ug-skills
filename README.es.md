@@ -1,0 +1,43 @@
+# ug-skills
+
+Skills de [Claude Code](https://claude.com/claude-code) para llevar un user group
+técnico, del [AWS User Group Málaga](https://github.com/aws-ug-malaga). *[Read in English](README.md).*
+
+| Plugin | Qué hace |
+| --- | --- |
+| [`ug-mascot`](plugins/ug-mascot) | Diseña la mascota pixel art del grupo y genera archivos listos para merch: poses, avatar, pegatinas troqueladas, hoja de pegatinas, estampado de camiseta. De [hugojm](https://github.com/hugojm/ug-mascot); de ahí salió Boqui. |
+| [`ug-passport`](plugins/ug-passport) | La pegatina de puntos (espeto, sello... cualquier nombre e imagen) y el pasaporte anual: PNG para imprimir y las imágenes y casillas que usa el pasaporte 3D de la app de [ug-platform](https://github.com/aws-ug-malaga/ug-platform). Usa tal cual el spec de ug-mascot. |
+
+## Instalar
+
+```text
+/plugin marketplace add aws-ug-malaga/ug-skills
+/plugin install ug-mascot@ug-skills
+/plugin install ug-passport@ug-skills
+```
+
+Luego pídele a Claude cosas como *"hazme una mascota para el user group"* o
+*"hazme el pasaporte del año que viene en lila, con 9 casillas"*. Las dos skills
+necesitan Python 3 y Pillow (`pip install pillow`).
+
+## Estructura
+
+```text
+.claude-plugin/marketplace.json     el marketplace: lista todos los plugins
+plugins/<plugin>/
+  .claude-plugin/plugin.json
+  skills/<skill>/SKILL.md           instrucciones que sigue Claude
+  skills/<skill>/scripts/           el código que ejecuta la skill
+  skills/<skill>/examples/          configuraciones de ejemplo
+```
+
+Para añadir una skill, crea una carpeta de plugin como estas y añádela a
+`marketplace.json`. La CI ejecuta las comprobaciones de cada skill.
+
+## Licencias
+
+- `ug-passport`: código Apache-2.0 ([LICENSE](LICENSE)); arte de ejemplo de Málaga
+  CC BY-NC-SA 4.0 ([plugins/ug-passport/LICENSE-ART](plugins/ug-passport/LICENSE-ART.md)).
+- `ug-mascot`, de Hugo ([hugojm](https://github.com/hugojm)): código MIT
+  ([LICENSE](plugins/ug-mascot/LICENSE)), arte (Boqui incluido) CC BY 4.0
+  ([LICENSE-ART.md](plugins/ug-mascot/LICENSE-ART.md)).
