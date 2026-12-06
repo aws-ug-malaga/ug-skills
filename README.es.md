@@ -5,8 +5,8 @@ técnico, del [AWS User Group Málaga](https://github.com/aws-ug-malaga). *[Read
 
 | Plugin | Qué hace |
 | --- | --- |
-| [`ug-mascot`](plugins/ug-mascot) | Diseña la mascota pixel art del grupo y genera archivos listos para merch: poses, avatar, pegatinas troqueladas, hoja de pegatinas, estampado de camiseta. De [hugojm](https://github.com/hugojm/ug-mascot); de ahí salió Boqui. |
-| [`ug-passport`](plugins/ug-passport) | La pegatina de puntos (espeto, sello... cualquier nombre e imagen) y el pasaporte anual: PNG para imprimir y las imágenes y casillas que usa el pasaporte 3D de la app de [ug-platform](https://github.com/aws-ug-malaga/ug-platform). Usa tal cual el spec de ug-mascot. |
+| [`ug-mascot`](plugins/ug-mascot) | Diseña la mascota pixel art del grupo y genera archivos listos para merch: poses, avatar, pegatinas troqueladas, hoja de pegatinas, estampado de camiseta. De Hugo ([hugojm](https://github.com/hugojm)); de ahí salió Boqui. |
+| [`ug-passport`](plugins/ug-passport) | De Fer ([makinaone](https://github.com/makinaone)). La pegatina de puntos (espeto, sello... cualquier nombre e imagen) y el pasaporte anual: PNG para imprimir y las imágenes y casillas que usa el pasaporte 3D de la app de [ug-platform](https://github.com/aws-ug-malaga/ug-platform). Usa tal cual el spec de ug-mascot. |
 
 ## Instalar
 
@@ -36,7 +36,7 @@ Para añadir una skill, crea una carpeta de plugin como estas y añádela a
 
 ## Licencias
 
-- `ug-passport`: código Apache-2.0 ([LICENSE](LICENSE)); arte de ejemplo de Málaga
+- `ug-passport`, de Fer ([makinaone](https://github.com/makinaone)): código Apache-2.0 ([LICENSE](LICENSE)); arte de ejemplo de Málaga
   CC BY-NC-SA 4.0 ([plugins/ug-passport/LICENSE-ART](plugins/ug-passport/LICENSE-ART.md)).
 - `ug-mascot`, de Hugo ([hugojm](https://github.com/hugojm)): código MIT
   ([LICENSE](plugins/ug-mascot/LICENSE)), arte (Boqui incluido) CC BY 4.0

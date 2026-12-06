@@ -23,7 +23,11 @@
       "name": "ug-passport",
       "source": "./plugins/ug-passport",
       "description": "Points stickers and yearly passport for your user group, print-ready and for the app's 3D passport.",
-      "category": "design"
+      "category": "design",
+      "author": {
+        "name": "Fer (makinaone)",
+        "url": "https://github.com/makinaone"
+      }
     }
   ]
 }
