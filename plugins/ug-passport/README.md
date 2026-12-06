@@ -26,6 +26,62 @@ Everything is configurable: the point (espeto, stamp, sello, churro, pin... any 
 
 The generator is Python 3 + Pillow.
 
+## It starts from your ug-mascot mascot
+
+ug-passport is the second step after **[ug-mascot](../ug-mascot)**: first you design your group's mascot with ug-mascot, then ug-passport puts it on the passport cover, the back cover and, if you want, on the sticker. The mascot spec that ug-mascot writes (`<mascot>.json`, a palette plus ASCII pixel grids) is used **as is**: copy it next to your `art.json` and pick a sprite by name.
+
+```jsonc
+"mascot": { "spec": "art/boqui.json", "sprite": "happy" }   // any pose or prop of your ug-mascot spec
+```
+
+No mascot yet? Install `ug-mascot@ug-skills` and ask for one first; the agent will suggest it. You can also use any picture instead (`"mascot": { "image": "art/logo.png" }`), reduced to pixel art automatically.
+
+## Your points, your passport
+
+Málaga collects *espetos*, but your group decides what a point is and what the passport says. Tell the agent these things (it asks for whatever is missing):
+
+| What | Examples | In `art.json` |
+| --- | --- | --- |
+| **Name of the point**, singular and plural | espeto / espetos, stamp / stamps, naranja / naranjas, pin / pins | `point` |
+| **What the point looks like** | a pose or prop of your ug-mascot spec · any PNG/JPG/WEBP · items on a skewer, Málaga style | `stamp` |
+| **Sticker style** | `badge`: your picture with a year ribbon · `skewer`: N items on a skewer with a year flag | `stamp.style` |
+| **Passport name and texts** | "PASAPORTE DE NARANJAS", the slogan, the 4 steps of the back cover, the note, inside titles | `texts` |
+| **Language** | Spanish or English defaults for every text you don't write | `locale` |
+| **Slots and prize slots** | 7 slots, prizes at 4 and 7 (never *what* the prize is) | `slots`, `prizeSlots` |
+| **Year and its colour** | 2028 in lilac (change it every year) | `--year`, `--year-color` |
+
+For example, a message like this is enough:
+
+> We're the Serverless Valencia meetup. Points are **naranjas** (one naranja, two naranjas): use `art/naranja.png` as the sticker, in the badge style, with our mascot Tara from `art/tara.json` on the cover. The passport is called **"PASAPORTE DE NARANJAS"**, the slogan is **"SIN SERVIDOR, CON AZAHAR"**, in Spanish, 8 slots with prizes at 4 and 8, year 2027 in orange.
+
+And it becomes this `art.json`:
+
+```jsonc
+{
+  "locale": "es",
+  "group": "SERVERLESS VALENCIA",
+  "groupShort": "SLS VALENCIA",
+  "point": { "singular": "naranja", "plural": "naranjas" },
+  "slots": 8,
+  "prizeSlots": [4, 8],
+  "year": 2027,
+  "yearColor": "O",
+  "mascot": { "spec": "art/tara.json", "sprite": "base" },
+  "stamp": { "style": "badge", "image": { "image": "art/naranja.png" } },
+  "texts": {
+    "coverTitle": "PASAPORTE",
+    "coverSubtitle": "DE {POINTS}",
+    "slogan": "SIN SERVIDOR, CON AZAHAR"
+  }
+}
+```
+
+Which gives (the orange is a 32×32 PNG, Tara is the cloud of `examples/example`):
+
+<p align="center"><img src="docs/custom-stamp.png" height="140" alt="Naranja 2027 sticker">&nbsp;&nbsp;&nbsp;<img src="docs/custom-exterior.png" width="520" alt="Pasaporte de naranjas, outside"></p>
+
+`{GROUP}`, `{GROUPSHORT}`, `{POINT}`, `{POINTS}` and `{YEAR}` work in every text, so the defaults already say "pega tu naranja en una casilla libre". Every text key is listed in [`SKILL.md`](skills/passport-art/SKILL.md#2-edit-artjson). The pixel font is upper case and covers Spanish accents, Ñ, Ü, ¡ and ¿.
+
 ## Install
 
 ### As a Claude Code plugin (recommended)

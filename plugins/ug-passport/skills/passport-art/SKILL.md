@@ -1,6 +1,6 @@
 ---
 name: passport-art
-description: Create a user group's points sticker (espeto, stamp, sello... any name and any picture) and its passport, both the printable paper version and the images the app's 3D passport uses, with this skill's scripts/art.py. Use when someone wants the passport or sticker for a new year, a special passport (Community Day...), a new group, a different point name or picture, their mascot on it, or any text changed. Pairs with the ug-mascot skill (https://github.com/hugojm/ug-mascot) for the mascot.
+description: Create a user group's points sticker (espeto, stamp, sello... any name and any picture) and its passport, both the printable paper version and the images the app's 3D passport uses, with this skill's scripts/art.py. Use when someone wants the passport or sticker for a new year, a special passport (Community Day...), a new group, a different point name or picture, their mascot on it, or any text changed. Uses the mascot made with the ug-mascot skill.
 ---
 
 # Passport and points art
@@ -27,6 +27,19 @@ Answer in the user's language. Málaga's organisers write in Spanish.
 
 ## 1. Find out what they want (ask only what you can't infer)
 
+Start from what they already have: look for a ug-mascot spec (a JSON with
+`palette` and `sprites`, usually from the ug-mascot skill's output) and an
+existing `art.json` in the project. Then ask everything that's missing **in one
+message**, with the current value or a suggestion for each, for example:
+
+> To make the passport I need: 1) the name of the point, singular and plural
+> (espeto/espetos?); 2) its picture: a sprite of your mascot, an image of yours,
+> or Málaga's skewer style; 3) the mascot for the cover (I found `art/boqui.json`);
+> 4) the passport's name and slogan, and any other text you want to change;
+> 5) language; 6) number of slots and which hide a prize; 7) year and colour.
+
+Never ask what the prize is.
+
 - **Which group** (`groups/<folder>`). A new group: copy `SKILL/examples/example/art.json`
   and `SKILL/examples/example/art/` to `groups/<new>/` and start from there.
 - **The point**: what is it called (espeto, stamp, sello, churro, pin...), singular
@@ -36,9 +49,11 @@ Answer in the user's language. Málaga's organisers write in Spanish.
      automatically: pixel art keeps its pixels, photos and drawings are reduced to
      16 colours. Put the file in `groups/<group>/art/`.
   3. Málaga's style: items on a skewer (`"style": "skewer"`) with any item sprite.
-- **The mascot**: normally from the group's ug-mascot spec
-  (https://github.com/hugojm/ug-mascot, where Boqui came from). If they don't have
-  one yet, suggest making it with that skill first, or use any image.
+- **The mascot**: normally from the group's ug-mascot spec (the ug-mascot plugin
+  in the same marketplace, where Boqui came from). Copy the spec to
+  `groups/<group>/art/` and use it as is: `"mascot": {"spec": "art/<mascot>.json",
+  "sprite": "<pose>"}`. If they don't have one yet, suggest making it with
+  ug-mascot first, or use any image.
 - **Year and year colour**: the year colour changes every year so stickers from
   different seasons don't mix. Palette keys: `O` orange, `L` lilac, `R` red,
   `B` sky blue, `Y` yellow, `N` navy, `S` slate, or any `#RRGGBB`.

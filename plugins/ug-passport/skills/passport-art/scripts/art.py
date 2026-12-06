@@ -44,8 +44,8 @@ TEXTS = {
             'PEGA TU {POINT} EN UNA CASILLA LIBRE.',
             'ALGUNAS CASILLAS ESCONDEN PREMIO.',
         ],
-        'backNote': 'CADA EVENTO O ACTIVIDAD ESPECIAL SUMA UN {POINT}. VÁLIDO HASTA EL 31/12/{YEAR}. '
-                    'ENSEÑA EL PASAPORTE PARA RECLAMAR TU PREMIO.',
+        'backNote': 'CADA EVENTO O ACTIVIDAD SUMA UN {POINT}. VÁLIDO HASTA EL 31/12/{YEAR}. '
+                    'ENSEÑA EL PASAPORTE PARA TU PREMIO.',
         'insideLeftTitle': 'MIS {POINTS}',
         'insideLeftSub': 'TEMPORADA {YEAR}',
         'insideLeftFooter': '{GROUP}',
