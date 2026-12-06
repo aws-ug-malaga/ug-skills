@@ -22,13 +22,13 @@ The generator is plain Python 3: no Pillow, no ImageMagick, no pip install.
 
 ### As a Claude Code plugin (recommended)
 ```
-/plugin marketplace add hugojm/ug-mascot
+/plugin marketplace add aws-ug-malaga/ug-mascot
 /plugin install ug-mascot@ug-mascot
 ```
 
 ### As a plain skill (Claude Code or any agent that reads `SKILL.md`)
 ```bash
-git clone https://github.com/hugojm/ug-mascot /tmp/ug-mascot
+git clone https://github.com/aws-ug-malaga/ug-mascot /tmp/ug-mascot
 cp -r /tmp/ug-mascot/skills/ug-mascot ~/.claude/skills/
 ```
 

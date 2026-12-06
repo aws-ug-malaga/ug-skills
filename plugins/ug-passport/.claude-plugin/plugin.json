@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Points stickers (espeto, stamp, sello... any name and any picture) and the yearly passport for your user group: print-ready PNGs plus the images and slot layout the ug-platform app uses for its 3D passport.",
   "author": {
-    "name": "AWS User Group Málaga",
-    "url": "https://github.com/aws-ug-malaga"
+    "name": "Fer (makinaone)",
+    "url": "https://github.com/makinaone"
   },
   "homepage": "https://github.com/aws-ug-malaga/ug-skills/tree/main/plugins/ug-passport",
   "repository": "https://github.com/aws-ug-malaga/ug-skills",
