@@ -14,6 +14,7 @@ You tell your agent *"make next year's passport, in lilac"* or *"a stamp passpor
 | Passport outside: back cover + front cover, A5 landscape at 300 dpi, folds to A6 | [Málaga](docs/malaga-exterior.png) · [another group](docs/example-exterior.png) |
 | Passport inside: the slots, prize slots marked with a gift | [7 slots](docs/malaga-interior.png) · [9 slots](docs/example-9-slots.png) |
 | Slot layout (`*_layout.json`) for the app's 3D passport | [see it in 3D](docs/passport-3d.png) |
+| Print-ready PDFs at true size, lossless: passport A5 (print shop), passport A4 2-up, A4 sticker sheet with cut line | `art.py print` |
 
 <p align="center"><img src="docs/malaga-exterior.png" width="640" alt="Pasaporte de Espetos 2027, outside"></p>
 
@@ -64,6 +65,7 @@ pip install -r scripts/requirements.txt
 python3 scripts/art.py check examples/malaga/art.json
 python3 scripts/art.py build examples/malaga/art.json --year 2028 --year-color L --out out/
 python3 scripts/art.py build examples/example/art.json --set slots=9 --set 'prizeSlots=[5,9]' --out out/
+python3 scripts/art.py print examples/malaga/art.json --year 2027 --out print/   # + PDFs to print
 ```
 
 A passport is one small JSON file:

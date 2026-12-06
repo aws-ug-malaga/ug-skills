@@ -140,8 +140,24 @@ project's tests (they validate group.json). If you changed the scripts, run
 
 ## 5. Print and licences
 
-- Print at 100%, no resampling or smoothing. The passport is A5 landscape, both
-  sides, folded to A6. Stickers: about 5×7 cm.
+PDFs ready for the printer, at true size and lossless:
+
+```bash
+python3 ART print groups/<group>/art.json --year 2027 --out print/
+```
+
+It builds the PNGs again and writes, next to them:
+
+| File | What | How to print |
+| --- | --- | --- |
+| `<passport>_<year>_A5.pdf` | 2 pages of 210×148 mm: outside, inside | For a print shop: A5, double-sided, flip on the **short** edge, fold in half |
+| `<passport>_<year>_A4.pdf` | 2 passports per A4 sheet: page 1 outside, page 2 inside | Double-sided, flip on the **long** edge, cut across the middle (marks in the margins). The art goes to the edge: on a printer with margins, ask for borderless or use the A5 file |
+| `<point>_<year>_A4.pdf` | A sheet of stickers at true size with their die-cut line (Málaga: 9 espetos of 53×75 mm) | Sticker paper or a die-cut service; cut along the light line |
+
+Don't put the print/ folder in the app's `assets/` (it would be uploaded to the website).
+
+- Print at 100% ("actual size"), never "fit to page". The passport is A5
+  landscape, both sides, folded to A6.
 - Málaga's art (`examples/malaga/`) is CC BY-NC-SA 4.0 (see LICENSE-ART.md in this
   plugin). Boqui comes from ug-mascot (CC BY 4.0, credit hugojm/ug-mascot). Another group's
   art is theirs: ask which licence they want and write it in their group README.

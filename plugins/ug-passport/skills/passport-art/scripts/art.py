@@ -7,6 +7,7 @@ the app's 3D viewer needs, from one config file (groups/<group>/art.json).
   python3 scripts/art.py build groups/malaga/art.json --year 2027 --id community-day \
       --set coverSubtitle="COMMUNITY DAY" --year-color B
   python3 scripts/art.py build ... --apply groups/malaga/group.json
+  python3 scripts/art.py print groups/malaga/art.json --year 2027 --out print/   # + PDFs
 
 Everything is drawn on a grid as pixel art (Pillow only). The mascot and the stamp
 picture come from a ug-mascot spec (https://github.com/hugojm/ug-mascot) or any image.
@@ -23,6 +24,7 @@ sys.path.insert(0, HERE)
 
 from pixel import Canvas, col, text_width, unsupported  # noqa: E402
 import sources  # noqa: E402
+import printpdf  # noqa: E402
 
 BUILTIN = os.path.join(HERE, 'builtin.json')
 
@@ -470,13 +472,13 @@ def passport(cfg, out_prefix):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('command', choices=['check', 'build', 'stamp', 'passport'])
+    ap.add_argument('command', choices=['check', 'build', 'stamp', 'passport', 'print'])
     ap.add_argument('config', help='groups/<group>/art.json')
     ap.add_argument('--year', type=int)
     ap.add_argument('--year-color', help='palette key (O, L, R, B, Y...) or #RRGGBB')
     ap.add_argument('--id', help='name for a special passport, e.g. community-day (goes in the file names)')
     ap.add_argument('--set', action='append', metavar='KEY=VALUE', help='override a text or option')
-    ap.add_argument('--out', help='output folder (default: assets/ next to the config)')
+    ap.add_argument('--out', help='output folder (default: assets/ next to the config, print/ for the print command)')
     ap.add_argument('--apply', metavar='GROUP_JSON', help='point theme.* in this group.json to the new files')
     args = ap.parse_args()
 
@@ -489,16 +491,16 @@ def main():
         print('OK')
         return
 
-    out = args.out or os.path.join(cfg['_dir'], 'assets')
+    out = args.out or os.path.join(cfg['_dir'], 'print' if args.command == 'print' else 'assets')
     os.makedirs(out, exist_ok=True)
     point = cfg.get('point', {}).get('singular', 'stamp').lower().replace(' ', '-')
     year = str(cfg['year'])
     suffix = f'_{args.id}' if args.id else ''
     made = {}
-    if args.command in ('build', 'stamp'):
+    if args.command in ('build', 'stamp', 'print'):
         name = cfg['files']['stamp'].format(point=point, year=year).replace('.png', f'{suffix}.png')
         made['stampImage'] = os.path.basename(stamp(cfg, os.path.join(out, name)))
-    if args.command in ('build', 'passport'):
+    if args.command in ('build', 'passport', 'print'):
         prefix = cfg['files']['passport'].format(year=year).replace(f'_{year}', f'{suffix}_{year}')
         ext, inside, lay, layout = passport(cfg, os.path.join(out, prefix))
         made.update(passportCover=os.path.basename(ext), passportInterior=os.path.basename(inside))
@@ -506,6 +508,16 @@ def main():
     for k, v in made.items():
         if not k.startswith('_'):
             print(f'{k}: {os.path.join(out, v)}')
+
+    if args.command == 'print':
+        title = fill(cfg['texts']['coverTitle'], cfg) + ' ' + year
+        ext, inside = (os.path.join(out, made[k]) for k in ('passportCover', 'passportInterior'))
+        base = os.path.join(out, prefix)
+        print('passportA5:', printpdf.passport_a5(ext, inside, base + '_A5.pdf', title))
+        print('passportA4:', printpdf.passport_a4(ext, inside, base + '_A4.pdf', title))
+        sheet = os.path.join(out, made['stampImage'].replace('.png', '_A4.pdf'))
+        _, n, size = printpdf.sticker_sheet(os.path.join(out, made['stampImage']), sheet, f'{point} {year}')
+        print(f'stickersA4: {sheet} ({n} per sheet, {size[0]}x{size[1]} mm each)')
 
     if args.apply:
         with open(args.apply, encoding='utf-8') as f:

@@ -35,6 +35,15 @@ def main():
                 sys.exit(f'FAIL: {name} differs from examples/malaga/expected/{name}')
             print('same pixels:', name)
 
+    with tempfile.TemporaryDirectory() as out:
+        run('print', os.path.join(malaga, 'art.json'), '--year', '2027', '--year-color', 'O', '--out', out)
+        for name in ('pasaporte_2027_A5.pdf', 'pasaporte_2027_A4.pdf', 'espeto_2027_A4.pdf'):
+            with open(os.path.join(out, name), 'rb') as f:
+                data = f.read()
+            if not data.startswith(b'%PDF-') or b'/FlateDecode' not in data or b'/DCTDecode' in data:
+                sys.exit(f'FAIL: {name} is not a lossless PDF')
+            print('pdf ok:', name)
+
 
 if __name__ == '__main__':
     main()
