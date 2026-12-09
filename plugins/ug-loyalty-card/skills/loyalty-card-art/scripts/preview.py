@@ -11,6 +11,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<meta name="claude:search" content="{search}">
 <style>
 {card_css}
 {stamp_css}
@@ -135,11 +136,11 @@ LABELS = {
                hint='Toca para abrirla. Arrastra para girarla.', flat='El arte',
                outside='Por fuera: contraportada a la izquierda, portada a la derecha',
                inside='Por dentro: las casillas', stamp='El sello', slots='casillas', prizes='premio en',
-               none='ninguna', sub='Así se verá en la app. Las {n} primeras casillas llevan un sello de ejemplo.'),
+               none='ninguna', search='Vista previa de la {title}: una cartilla de sellos en pixel art que se abre y se gira en 3D, con sellos de ejemplo pegados en sus casillas. Debajo, el arte plano por fuera, por dentro y el sello.', sub='Así se verá en la app. Las {n} primeras casillas llevan un sello de ejemplo.'),
     'en': dict(open='Open', close='Close', flip='Turn over', reset='Reset',
                hint='Tap to open it. Drag to turn it.', flat='The art',
                outside='Outside: back cover left, front cover right', inside='Inside: the slots',
-               stamp='The stamp', slots='slots', prizes='prize in', none='none',
+               stamp='The stamp', slots='slots', prizes='prize in', none='none', search='Preview of the {title}: a pixel-art stamp loyalty card you can open and turn in 3D, with example stamps stuck in its slots. Below, the flat art: outside, inside and the stamp.',
                sub='How it will look in the app. The first {n} slots have an example stamp.'),
 }
 
@@ -157,7 +158,7 @@ def write(cfg, title, card_css_path, stamp_css_path, out, accent):
              f"<span>{e(lb['prizes'])} <b>{e(', '.join(map(str, cfg['prizeSlots'])) or lb['none'])}</b></span>"
              f"<span><b>{e(str(cfg['year']))}</b></span>")
     page = PAGE.format(
-        lang=e(lang), title=e(title), subtitle=e(lb['sub'].format(n=filled)), facts=facts,
+        lang=e(lang), title=e(title), search=e(lb['search'].format(title=title.title())), subtitle=e(lb['sub'].format(n=filled)), facts=facts,
         card_css=card_css.replace('</', '<\\/'), stamp_css=stamp_css.replace('</', '<\\/'), accent=accent,
         filled=filled, l_open=e(lb['open']), l_flip=e(lb['flip']), l_reset=e(lb['reset']),
         l_hint=e(lb['hint']), l_flat=e(lb['flat']), l_outside=e(lb['outside']), l_inside=e(lb['inside']),
