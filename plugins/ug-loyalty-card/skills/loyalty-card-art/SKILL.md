@@ -1,11 +1,11 @@
 ---
-name: passport-art
-description: Create a user group's points sticker (espeto, stamp, sello... any name and any picture) and its passport, both the printable paper version and the images the app's 3D passport uses, with this skill's scripts/art.py. Use when someone wants the passport or sticker for a new year, a special passport (Community Day...), a new group, a different point name or picture, their mascot on it, or any text changed. Uses the mascot made with the ug-mascot skill.
+name: loyalty-card-art
+description: Create a user group's points sticker (espeto, stamp, sello... any name and any picture) and its loyalty card, both the printable paper version and the images the app's 3D loyalty card uses, with this skill's scripts/art.py. Use when someone wants the loyalty card or sticker for a new year, a special loyalty card (Community Day...), a new group, a different point name or picture, their mascot on it, or any text changed. Uses the mascot made with the ug-mascot skill.
 ---
 
-# Passport and points art
+# Loyalty card and points art
 
-Every group's passport art comes from one file, `groups/<group>/art.json` in the
+Every group's loyalty card art comes from one file, `groups/<group>/art.json` in the
 user's project (for example the `ug-platform` monorepo), and one script,
 `scripts/art.py` in this skill's folder (Python 3 + Pillow). Below, `ART` means the
 absolute path of that script and `SKILL` the skill's folder. Ready-made examples:
@@ -16,11 +16,11 @@ on a grid and writes three things into `groups/<group>/assets/`:
 | File | What |
 | --- | --- |
 | `<point>_<year>.png` | The points sticker, die-cut line included (Málaga: `espeto_2027.png`) |
-| `<passport>_<year>_exterior.png` | Outside of the passport, open: back cover left, front cover right. A5 landscape at 300 dpi, folds to A6 |
-| `<passport>_<year>_interior.png` | Inside of the passport: the slots |
-| `<passport>_<year>_layout.json` | Where each slot is, for the app's 3D viewer |
+| `<loyalty_card>_<year>_exterior.png` | Outside of the loyalty card, open: back cover left, front cover right. A5 landscape at 300 dpi, folds to A6 |
+| `<loyalty_card>_<year>_interior.png` | Inside of the loyalty card: the slots |
+| `<loyalty_card>_<year>_layout.json` | Where each slot is, for the app's 3D viewer |
 
-The same images go to the printer and to the app, so the paper passport and the
+The same images go to the printer and to the app, so the paper loyalty card and the
 one people open in the app always match.
 
 Answer in the user's language. Málaga's organisers write in Spanish.
@@ -32,10 +32,10 @@ Start from what they already have: look for a ug-mascot spec (a JSON with
 existing `art.json` in the project. Then ask everything that's missing **in one
 message**, with the current value or a suggestion for each, for example:
 
-> To make the passport I need: 1) the name of the point, singular and plural
+> To make the loyalty card I need: 1) the name of the point, singular and plural
 > (espeto/espetos?); 2) its picture: a sprite of your mascot, an image of yours,
 > or Málaga's skewer style; 3) the mascot for the cover (I found `art/boqui.json`);
-> 4) the passport's name and slogan, and any other text you want to change;
+> 4) the loyalty card's name and slogan, and any other text you want to change;
 > 5) language; 6) number of slots and which hide a prize; 7) year and colour.
 
 Never ask what the prize is.
@@ -57,7 +57,7 @@ Never ask what the prize is.
 - **Year and year colour**: the year colour changes every year so stickers from
   different seasons don't mix. Palette keys: `O` orange, `L` lilac, `R` red,
   `B` sky blue, `Y` yellow, `N` navy, `S` slate, or any `#RRGGBB`.
-- **Texts**: passport name, subtitle, slogan, steps, back note, inside titles...
+- **Texts**: loyalty card name, subtitle, slogan, steps, back note, inside titles...
   Every text can change. Defaults exist in Spanish (`locale: "es"`) and English
   (`"en"`) and use the group name and the point name.
 - **Slots and prizes**: how many slots (up to 16) and which ones hide a prize.
@@ -82,9 +82,9 @@ Never ask what the prize is.
   "stamp": { "style": "badge", "image": { "spec": "art/mascot.json", "sprite": "happy" } },
   //   badge: any picture with a year ribbon. "image": { "image": "art/point.png" } for a file.
   //   skewer: { "style": "skewer", "item": { "spec": ..., "sprite": "sardina" }, "count": 4 }
-  //   "label": "CD27" replaces the year on the sticker (special passports)
+  //   "label": "CD27" replaces the year on the sticker (special loyalty cards)
   "colors": { "cover": "N", "accent": "L" },   // see COLORS in art.py for every key
-  "texts": { "coverTitle": "PASAPORTE", "coverSubtitle": "DE {POINTS}", "slogan": "SÉ COMO BOQUI" }
+  "texts": { "coverTitle": "CARTILLA", "coverSubtitle": "DE {POINTS}", "slogan": "SÉ COMO BOQUI" }
 }
 ```
 
@@ -111,7 +111,7 @@ python3 ART build groups/<group>/art.json --year 2028 --year-color L
 For a one-off change without editing the file: `--set slogan="..."`,
 `--set slots=9 --set 'prizeSlots=[5,9]'`.
 
-A **special passport** (Community Day...) keeps the group's file and changes a few
+A **special loyalty card** (Community Day...) keeps the group's file and changes a few
 things, with `--id` so the file names don't clash:
 
 ```bash
@@ -128,19 +128,19 @@ Open every PNG and check before you show them:
 
 Iterate on art.json, not on the PNGs.
 
-## 4. Put it in the app (3D passport)
+## 4. Put it in the app (3D loyalty card)
 
 - **New default design** (new year, new group): run `build` with
   `--apply groups/<group>/group.json`. It points `theme.stampImage`,
-  `theme.passportCover`, `theme.passportInterior` and `theme.passportLayout` to the
-  new files and syncs `passport.slots` and `passport.prizeSlots`. Passports from
+  `theme.loyaltyCardCover`, `theme.loyaltyCardInterior` and `theme.loyaltyCardLayout` to the
+  new files and syncs `loyaltyCard.slots` and `loyaltyCard.prizeSlots`. Loyalty cards from
   earlier years without their own images will switch to the new look, so give
   them their own images (next point).
-- **One passport only** (an earlier year, a special passport): don't use `--apply`.
-  When creating the passport in the admin panel, fill in the stamp, outside and
+- **One loyalty card only** (an earlier year, a special loyalty card): don't use `--apply`.
+  When creating the loyalty card in the admin panel, fill in the stamp, outside and
   inside file names.
 - The slot layout is one per group. If you change the number of slots, older
-  passports with a different number won't line up any more: say so first.
+  loyalty cards with a different number won't line up any more: say so first.
 
 Try it without a backend:
 
@@ -149,7 +149,7 @@ UG_GROUP=<group> npm run dev -w app   # then open http://localhost:5173/demo
 ```
 
 (In `ug-platform` the app is a service: see its README for the exact command.)
-Open the passport and check every stamp falls inside its slot, and run the
+Open the loyalty card and check every stamp falls inside its slot, and run the
 project's tests (they validate group.json). If you changed the scripts, run
 `python3 SKILL/scripts/test_art.py`: Málaga's art must stay pixel-identical.
 
@@ -165,13 +165,13 @@ It builds the PNGs again and writes, next to them:
 
 | File | What | How to print |
 | --- | --- | --- |
-| `<passport>_<year>_A5.pdf` | 2 pages of 210×148 mm: outside, inside | For a print shop: A5, double-sided, flip on the **short** edge, fold in half |
-| `<passport>_<year>_A4.pdf` | 2 passports per A4 sheet: page 1 outside, page 2 inside | Double-sided, flip on the **long** edge, cut across the middle (marks in the margins). The art goes to the edge: on a printer with margins, ask for borderless or use the A5 file |
+| `<loyalty_card>_<year>_A5.pdf` | 2 pages of 210×148 mm: outside, inside | For a print shop: A5, double-sided, flip on the **short** edge, fold in half |
+| `<loyalty_card>_<year>_A4.pdf` | 2 loyalty cards per A4 sheet: page 1 outside, page 2 inside | Double-sided, flip on the **long** edge, cut across the middle (marks in the margins). The art goes to the edge: on a printer with margins, ask for borderless or use the A5 file |
 | `<point>_<year>_A4.pdf` | A sheet of stickers at true size with their die-cut line (Málaga: 9 espetos of 53×75 mm) | Sticker paper or a die-cut service; cut along the light line |
 
 Don't put the print/ folder in the app's `assets/` (it would be uploaded to the website).
 
-- Print at 100% ("actual size"), never "fit to page". The passport is A5
+- Print at 100% ("actual size"), never "fit to page". The loyalty card is A5
   landscape, both sides, folded to A6.
 - Málaga's art (`examples/malaga/`) is CC BY-NC-SA 4.0 (see LICENSE-ART.md in this
   plugin). Boqui comes from ug-mascot (CC BY 4.0, credit hugojm/ug-mascot). Another group's

@@ -5,7 +5,7 @@
     "url": "https://github.com/aws-ug-malaga"
   },
   "metadata": {
-    "description": "Claude Code skills for running a tech user group: mascot, merch, stickers and a points passport.",
+    "description": "Claude Code skills for running a tech user group: mascot, merch, stickers and a points loyalty card.",
     "version": "1.0.0"
   },
   "plugins": [
@@ -20,9 +20,9 @@
       }
     },
     {
-      "name": "ug-passport",
-      "source": "./plugins/ug-passport",
-      "description": "Points stickers and yearly passport for your user group, print-ready and for the app's 3D passport.",
+      "name": "ug-loyalty-card",
+      "source": "./plugins/ug-loyalty-card",
+      "description": "Points stickers and yearly loyalty card for your user group, print-ready and for the app's 3D loyalty card.",
       "category": "design",
       "author": {
         "name": "Fer (makinaone)",

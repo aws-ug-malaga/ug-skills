@@ -1,0 +1,20 @@
+{
+  "name": "ug-loyalty-card",
+  "version": "1.0.0",
+  "description": "Points stickers (espeto, stamp, sello... any name and any picture) and the yearly loyalty card for your user group: print-ready PNGs plus the images and slot layout the ug-platform app uses for its 3D loyalty card.",
+  "author": {
+    "name": "Fer (makinaone)",
+    "url": "https://github.com/makinaone"
+  },
+  "homepage": "https://github.com/aws-ug-malaga/ug-skills/tree/main/plugins/ug-loyalty-card",
+  "repository": "https://github.com/aws-ug-malaga/ug-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "loyalty-card",
+    "stickers",
+    "pixel-art",
+    "user-group",
+    "community",
+    "gamification"
+  ]
+}

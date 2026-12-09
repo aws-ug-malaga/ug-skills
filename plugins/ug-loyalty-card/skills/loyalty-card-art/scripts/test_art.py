@@ -28,7 +28,7 @@ def main():
     malaga = os.path.join(ROOT, 'examples', 'malaga')
     with tempfile.TemporaryDirectory() as out:
         run('build', os.path.join(malaga, 'art.json'), '--year', '2027', '--year-color', 'O', '--out', out)
-        for name in ('espeto_2027.png', 'pasaporte_2027_exterior.png', 'pasaporte_2027_interior.png'):
+        for name in ('espeto_2027.png', 'cartilla_2027_exterior.png', 'cartilla_2027_interior.png'):
             a = Image.open(os.path.join(out, name)).convert('RGB')
             b = Image.open(os.path.join(malaga, 'expected', name)).convert('RGB')
             if a.size != b.size or ImageChops.difference(a, b).getbbox():
@@ -37,7 +37,7 @@ def main():
 
     with tempfile.TemporaryDirectory() as out:
         run('print', os.path.join(malaga, 'art.json'), '--year', '2027', '--year-color', 'O', '--out', out)
-        for name in ('pasaporte_2027_A5.pdf', 'pasaporte_2027_A4.pdf', 'espeto_2027_A4.pdf'):
+        for name in ('cartilla_2027_A5.pdf', 'cartilla_2027_A4.pdf', 'espeto_2027_A4.pdf'):
             with open(os.path.join(out, name), 'rb') as f:
                 data = f.read()
             if not data.startswith(b'%PDF-') or b'/FlateDecode' not in data or b'/DCTDecode' in data:
