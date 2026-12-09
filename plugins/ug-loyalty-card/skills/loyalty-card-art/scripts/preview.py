@@ -158,7 +158,7 @@ def write(cfg, title, card_css_path, stamp_css_path, out, accent):
              f"<span>{e(lb['prizes'])} <b>{e(', '.join(map(str, cfg['prizeSlots'])) or lb['none'])}</b></span>"
              f"<span><b>{e(str(cfg['year']))}</b></span>")
     page = PAGE.format(
-        lang=e(lang), title=e(title), search=e(lb['search'].format(title=title.title())), subtitle=e(lb['sub'].format(n=filled)), facts=facts,
+        lang=e(lang), title=e(title), search=e(lb['search'].format(title=title.capitalize())), subtitle=e(lb['sub'].format(n=filled)), facts=facts,
         card_css=card_css.replace('</', '<\\/'), stamp_css=stamp_css.replace('</', '<\\/'), accent=accent,
         filled=filled, l_open=e(lb['open']), l_flip=e(lb['flip']), l_reset=e(lb['reset']),
         l_hint=e(lb['hint']), l_flat=e(lb['flat']), l_outside=e(lb['outside']), l_inside=e(lb['inside']),
