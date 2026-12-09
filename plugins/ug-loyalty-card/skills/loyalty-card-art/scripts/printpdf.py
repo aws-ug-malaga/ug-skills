@@ -117,3 +117,11 @@ def sticker_sheet(sticker, out, title='Stickers', margin_mm=10, gap_mm=4):
             page.paste(im, (x0 + c * (im.width + g), y0 + r * (im.height + g)))
     _save([page], out, title)
     return out, cols * rows, (round(im.width / DPI * 25.4, 1), round(im.height / DPI * 25.4, 1))
+
+
+def proof(exterior, interior, stamp, out, title='Loyalty Card'):
+    """One PDF to look at (and send round): the loyalty card outside (back and front
+    cover), inside, and the stamp, each on an A5 landscape page at true size."""
+    pages = [_centered(A5_LANDSCAPE, _rgb(p)) for p in (exterior, interior)]
+    pages.append(_centered(A5_LANDSCAPE, _rgb(stamp)))
+    return _save(pages, out, title)

@@ -28,7 +28,13 @@ import io
 
 from PIL import Image, ImageChops
 
+from pixel import col
+
 VERSION = 1
+
+
+def hexc(c):
+    return '#{:02X}{:02X}{:02X}'.format(*col(c))
 
 
 def shrink(path):
@@ -54,7 +60,7 @@ def _header(title, what):
     safe = title.replace('*/', '')
     return (f'/*\n * {safe}\n * {what} made with the loyalty-card-art skill (ug-skills, plugin ug-loyalty-card).\n'
             ' * Upload it in the admin panel when you create the loyalty card. Do not edit by hand:\n'
-            ' * change art.json and run `art.py css` again.\n */\n')
+            ' * change art.json and run `art.py deliver` again.\n */\n')
 
 
 def loyalty_card_css(cfg, title, cover, interior, layout, path):

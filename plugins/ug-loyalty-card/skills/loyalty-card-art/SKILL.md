@@ -20,7 +20,11 @@ on a grid and writes three things into `groups/<group>/assets/`:
 | `<loyalty_card>_<year>_interior.png` | Inside of the loyalty card: the slots |
 | `<loyalty_card>_<year>_layout.json` | Where each slot is, for the app's 3D viewer |
 
-The `css` command packs the same art into two CSS files for the app (section 4).
+**What you always hand over** (`deliver`, section 4), for every loyalty card you make:
+
+1. **A PDF** with the loyalty card outside (back and front cover), inside, and the stamp.
+2. **The two CSS styles** (loyalty card and stamp) that the admin panel takes.
+3. **An artifact**: the preview page published, so they see how it will look in the app.
 
 The same images go to the printer and to the app, so the paper loyalty card and the
 one people open in the app always match.
@@ -130,30 +134,45 @@ Open every PNG and check before you show them:
 
 Iterate on art.json, not on the PNGs.
 
-## 4. Put it in the app (3D loyalty card)
+## 4. Deliver: PDF, styles and preview (always)
 
-The app gets each loyalty card's look from two CSS files made by this skill. The
-pictures and the slot layout go inside them, so nothing has to be deployed:
+When the art looks right, run `deliver` with the same options as `build`:
 
 ```bash
-python3 ART css groups/<group>/art.json --year 2028 --year-color L
+python3 ART deliver groups/<group>/art.json --year 2028 --year-color L
 ```
+
+It writes into `groups/<group>/deliver/` (or `--out`):
 
 | File | What |
 | --- | --- |
-| `<loyalty_card>_<year>.css` | The loyalty card: outside, inside, number of slots, prize slots and where each slot is (Málaga: `cartilla_2028.css`) |
-| `<point>_<year>.css` | The stamp (Málaga: `espeto_2028.css`) |
+| `<loyalty_card>_<year>.pdf` | 3 pages: outside (back and front cover), inside, stamp. To look at and send round; for the printer use `print` |
+| `<loyalty_card>_<year>.css` | Loyalty card style: outside, inside, number of slots, prize slots and where each slot is (Málaga: `cartilla_2028.css`) |
+| `<point>_<year>.css` | Stamp style (Málaga: `espeto_2028.css`) |
+| `<loyalty_card>_<year>_preview.html` | A self-contained page with the 3D loyalty card (open it, turn it, a few example stamps) and the flat art |
 
-Give both files to the organiser and tell them: in the admin panel, when creating
-the loyalty card, upload them in "Estilo de la cartilla" / "Estilo del sello"
+Hand over all three every time:
+
+1. Attach the PDF and the two CSS files.
+2. **Publish the preview page as an artifact** (it is one HTML file with no outside
+   links) and give the link. If you can't publish artifacts, attach the HTML file
+   and say to open it in a browser.
+3. Say in one line how to use the CSS (below).
+
+`css` writes only the two styles, if that's all they need.
+
+The app gets each loyalty card's look from the two CSS files. The pictures and
+the slot layout go inside them, so nothing has to be deployed. Give both files to
+the organiser and tell them: in the admin panel, when creating
+the loyalty card, upload them in "Estilo de la cartilla" / "Estilo del <point>" (Málaga: "Estilo del espeto")
 ("Loyalty card style" / "Stamp style"). The panel previews the loyalty card in 3D
 before saving. The slots and the prize slots come from the CSS, so a special
 loyalty card can have a different number of slots. A special loyalty card works
-the same way: run `css` with `--id community-day` and upload those files.
+the same way: run `deliver` with `--id community-day` and upload those files.
 
 Only the custom properties (`--lc-*`, `--st-*`) are read, and the pictures must be
 PNG `data:` URLs (the app refuses links to other sites). Don't edit the CSS by
-hand: change art.json and run `css` again. The format is documented at the top of
+hand: change art.json and run `deliver` again. The format is documented at the top of
 `scripts/style.py`.
 
 **Group default design** (loyalty cards created without CSS, and the website): run

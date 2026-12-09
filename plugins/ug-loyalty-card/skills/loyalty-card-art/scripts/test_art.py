@@ -70,6 +70,20 @@ def main():
             sys.exit('FAIL: the slot layout in the CSS does not match the layout JSON')
         print('css layout ok')
 
+    with tempfile.TemporaryDirectory() as out:
+        run('deliver', os.path.join(malaga, 'art.json'), '--year', '2027', '--year-color', 'O', '--out', out)
+        with open(os.path.join(out, 'cartilla_2027.pdf'), 'rb') as f:
+            data = f.read()
+        if not data.startswith(b'%PDF-') or data.count(b'/Type /Page ') != 3:
+            sys.exit('FAIL: the delivery PDF must have 3 pages (outside, inside, stamp)')
+        page = open(os.path.join(out, 'cartilla_2027_preview.html'), encoding='utf-8').read()
+        if '--lc-cover' not in page or '--st-image' not in page or 'http' in page.replace('http://www.w3.org', ''):
+            sys.exit('FAIL: the preview page must embed both styles and load nothing from the web')
+        for name in ('cartilla_2027.css', 'espeto_2027.css'):
+            if not os.path.exists(os.path.join(out, name)):
+                sys.exit(f'FAIL: deliver did not write {name}')
+        print('deliver ok: pdf, css, preview')
+
 
 if __name__ == '__main__':
     main()
