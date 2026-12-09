@@ -4,5 +4,5 @@ updates:
     directory: /
     schedule: { interval: monthly }
   - package-ecosystem: pip
-    directory: /plugins/ug-passport/skills/passport-art/scripts
+    directory: /plugins/ug-loyalty-card/skills/loyalty-card-art/scripts
     schedule: { interval: monthly }

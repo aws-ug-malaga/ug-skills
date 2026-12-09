@@ -1,7 +1,7 @@
 # Artwork licence: CC BY-NC-SA 4.0
 
-The example artwork in this plugin, `skills/passport-art/examples/malaga/` (the
-"espeto" sticker and the passport designs of AWS User Group Málaga, sprites and
+The example artwork in this plugin, `skills/loyalty-card-art/examples/malaga/` (the
+"espeto" sticker and the loyalty card designs of AWS User Group Málaga, sprites and
 images), is © 2026 AWS User Group Málaga and licensed under the
 [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
@@ -9,11 +9,11 @@ The mascot Boqui, which appears in that artwork, comes from the
 [ug-mascot](../ug-mascot) plugin by Hugo ([hugojm](https://github.com/hugojm))
 and keeps its own licence, CC BY 4.0 (see `../ug-mascot/LICENSE-ART.md`).
 
-The generic example in `skills/passport-art/examples/example/` and everything the
+The generic example in `skills/loyalty-card-art/examples/example/` and everything the
 scripts generate from your own config are yours: the code licence (Apache-2.0,
 see `LICENSE`) puts no conditions on your output.
 
-The code (`skills/passport-art/scripts/`) is Apache-2.0, see `LICENSE`.
+The code (`skills/loyalty-card-art/scripts/`) is Apache-2.0, see `LICENSE`.
 
 ---
 

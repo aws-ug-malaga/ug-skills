@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a user group's stamp sticker and paper passport, plus the slot layout
+"""Generate a user group's stamp sticker and paper loyalty card, plus the slot layout
 the app's 3D viewer needs, from one config file (groups/<group>/art.json).
 
   python3 scripts/art.py check groups/malaga/art.json
@@ -33,7 +33,7 @@ BUILTIN = os.path.join(HERE, 'builtin.json')
 TEXTS = {
     'es': {
         'coverTop': '{GROUP}',
-        'coverTitle': 'PASAPORTE',
+        'coverTitle': 'CARTILLA',
         'coverSubtitle': 'DE {POINTS}',
         'holder': 'TITULAR:',
         'slogan': '',
@@ -45,7 +45,7 @@ TEXTS = {
             'ALGUNAS CASILLAS ESCONDEN PREMIO.',
         ],
         'backNote': 'CADA EVENTO O ACTIVIDAD SUMA UN {POINT}. VÁLIDO HASTA EL 31/12/{YEAR}. '
-                    'ENSEÑA EL PASAPORTE PARA TU PREMIO.',
+                    'ENSEÑA LA CARTILLA PARA TU PREMIO.',
         'insideLeftTitle': 'MIS {POINTS}',
         'insideLeftSub': 'TEMPORADA {YEAR}',
         'insideLeftFooter': '{GROUP}',
@@ -58,7 +58,7 @@ TEXTS = {
     },
     'en': {
         'coverTop': '{GROUP}',
-        'coverTitle': 'PASSPORT',
+        'coverTitle': 'LOYALTY CARD',
         'coverSubtitle': '{POINTS}',
         'holder': 'NAME:',
         'slogan': '',
@@ -70,7 +70,7 @@ TEXTS = {
             'SOME SLOTS HIDE A PRIZE.',
         ],
         'backNote': 'EVERY EVENT OR ACTIVITY GETS YOU A {POINT}. VALID UNTIL 31/12/{YEAR}. '
-                    'SHOW THIS PASSPORT TO CLAIM YOUR PRIZE.',
+                    'SHOW THIS LOYALTY CARD TO CLAIM YOUR PRIZE.',
         'insideLeftTitle': 'MY {POINTS}',
         'insideLeftSub': 'SEASON {YEAR}',
         'insideLeftFooter': '{GROUP}',
@@ -98,8 +98,8 @@ COLORS = {
 }
 
 FILES = {
-    'es': {'stamp': '{point}_{year}.png', 'passport': 'pasaporte_{year}'},
-    'en': {'stamp': '{point}_{year}.png', 'passport': 'passport_{year}'},
+    'es': {'stamp': '{point}_{year}.png', 'loyaltyCard': 'cartilla_{year}'},
+    'en': {'stamp': '{point}_{year}.png', 'loyaltyCard': 'loyalty_card_{year}'},
 }
 
 # Print geometry (1 cell = 0.508 mm at 300 dpi, unit 6 px)
@@ -205,7 +205,7 @@ def check(cfg):
         if not 1 <= s <= cfg['slots']:
             problems.append(f'prizeSlots: {s} is outside 1..{cfg["slots"]}')
     if cfg['slots'] > 16:
-        problems.append('slots: at most 16 fit in an A6 passport')
+        problems.append('slots: at most 16 fit in an A6 loyalty card')
     for k, v in cfg['colors'].items():
         if v is not None:
             try:
@@ -312,7 +312,7 @@ def badge(st, cfg, year, yc):
     return c
 
 
-# ---------------------------------------------------------------- passport
+# ---------------------------------------------------------------- loyalty card
 
 def slot_grid(n_cells, page_x):
     """Positions for n_cells boxes on one page, row by row, centred."""
@@ -335,7 +335,7 @@ def back_note_lines(cfg, small_mascot):
     return lines(cfg['texts']['backNote'], cfg, width)
 
 
-def passport(cfg, out_prefix):
+def loyalty_card(cfg, out_prefix):
     t, k, yc = cfg['texts'], cfg['colors'], cfg['yearColor']
     year = str(cfg['year'])
     gift = builtin('gift')
@@ -472,11 +472,11 @@ def passport(cfg, out_prefix):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('command', choices=['check', 'build', 'stamp', 'passport', 'print'])
+    ap.add_argument('command', choices=['check', 'build', 'stamp', 'loyalty-card', 'print'])
     ap.add_argument('config', help='groups/<group>/art.json')
     ap.add_argument('--year', type=int)
     ap.add_argument('--year-color', help='palette key (O, L, R, B, Y...) or #RRGGBB')
-    ap.add_argument('--id', help='name for a special passport, e.g. community-day (goes in the file names)')
+    ap.add_argument('--id', help='name for a special loyalty card, e.g. community-day (goes in the file names)')
     ap.add_argument('--set', action='append', metavar='KEY=VALUE', help='override a text or option')
     ap.add_argument('--out', help='output folder (default: assets/ next to the config, print/ for the print command)')
     ap.add_argument('--apply', metavar='GROUP_JSON', help='point theme.* in this group.json to the new files')
@@ -500,10 +500,10 @@ def main():
     if args.command in ('build', 'stamp', 'print'):
         name = cfg['files']['stamp'].format(point=point, year=year).replace('.png', f'{suffix}.png')
         made['stampImage'] = os.path.basename(stamp(cfg, os.path.join(out, name)))
-    if args.command in ('build', 'passport', 'print'):
-        prefix = cfg['files']['passport'].format(year=year).replace(f'_{year}', f'{suffix}_{year}')
-        ext, inside, lay, layout = passport(cfg, os.path.join(out, prefix))
-        made.update(passportCover=os.path.basename(ext), passportInterior=os.path.basename(inside))
+    if args.command in ('build', 'loyalty-card', 'print'):
+        prefix = cfg['files']['loyaltyCard'].format(year=year).replace(f'_{year}', f'{suffix}_{year}')
+        ext, inside, lay, layout = loyalty_card(cfg, os.path.join(out, prefix))
+        made.update(loyaltyCardCover=os.path.basename(ext), loyaltyCardInterior=os.path.basename(inside))
         made['_layout'] = layout
     for k, v in made.items():
         if not k.startswith('_'):
@@ -511,10 +511,10 @@ def main():
 
     if args.command == 'print':
         title = fill(cfg['texts']['coverTitle'], cfg) + ' ' + year
-        ext, inside = (os.path.join(out, made[k]) for k in ('passportCover', 'passportInterior'))
+        ext, inside = (os.path.join(out, made[k]) for k in ('loyaltyCardCover', 'loyaltyCardInterior'))
         base = os.path.join(out, prefix)
-        print('passportA5:', printpdf.passport_a5(ext, inside, base + '_A5.pdf', title))
-        print('passportA4:', printpdf.passport_a4(ext, inside, base + '_A4.pdf', title))
+        print('loyaltyCardA5:', printpdf.loyalty_card_a5(ext, inside, base + '_A5.pdf', title))
+        print('loyaltyCardA4:', printpdf.loyalty_card_a4(ext, inside, base + '_A4.pdf', title))
         sheet = os.path.join(out, made['stampImage'].replace('.png', '_A4.pdf'))
         _, n, size = printpdf.sticker_sheet(os.path.join(out, made['stampImage']), sheet, f'{point} {year}')
         print(f'stickersA4: {sheet} ({n} per sheet, {size[0]}x{size[1]} mm each)')
@@ -523,13 +523,13 @@ def main():
         with open(args.apply, encoding='utf-8') as f:
             group = json.load(f)
         theme = group.setdefault('theme', {})
-        for k in ('stampImage', 'passportCover', 'passportInterior'):
+        for k in ('stampImage', 'loyaltyCardCover', 'loyaltyCardInterior'):
             if k in made:
                 theme[k] = made[k]
         if '_layout' in made:
-            theme['passportLayout'] = made['_layout']
-            group.setdefault('passport', {})['slots'] = cfg['slots']
-            group['passport']['prizeSlots'] = cfg['prizeSlots']
+            theme['loyaltyCardLayout'] = made['_layout']
+            group.setdefault('loyaltyCard', {})['slots'] = cfg['slots']
+            group['loyaltyCard']['prizeSlots'] = cfg['prizeSlots']
         with open(args.apply, 'w', encoding='utf-8') as f:
             json.dump(group, f, indent=2, ensure_ascii=False)
             f.write('\n')

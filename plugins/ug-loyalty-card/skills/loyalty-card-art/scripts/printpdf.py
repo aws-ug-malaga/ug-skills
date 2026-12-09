@@ -1,7 +1,7 @@
 """Print-ready PDFs at true size (300 dpi) from the PNGs art.py draws.
 
-- Passport, A5: 2 pages of 210x148 mm (outside, inside) for a print shop.
-- Passport, A4: 2 passports per A4 sheet, cut across the middle; page 1 outside,
+- Loyalty card, A5: 2 pages of 210x148 mm (outside, inside) for a print shop.
+- Loyalty card, A4: 2 loyalty cards per A4 sheet, cut across the middle; page 1 outside,
   page 2 inside, print double-sided flipping on the long edge.
 - Stickers, A4: as many stickers as fit, at true size, with their die-cut line.
 """
@@ -63,7 +63,7 @@ def _save(pages, out, title):
     objs[catalog - 1] = b'<< /Type /Catalog /Pages %d 0 R >>' % pages_id
     objs[pages_id - 1] = b'<< /Type /Pages /Kids [%s] /Count %d >>' % (
         b' '.join(b'%d 0 R' % k for k in kids), len(kids))
-    info = add(b'<< /Title (' + esc(title) + b') /Producer (ug-passport passport-art) >>')
+    info = add(b'<< /Title (' + esc(title) + b') /Producer (ug-loyalty-card loyalty-card-art) >>')
 
     buf = bytearray(b'%PDF-1.4\n%\xe2\xe3\xcf\xd3\n')
     offsets = []
@@ -81,12 +81,12 @@ def _save(pages, out, title):
     return out
 
 
-def passport_a5(exterior, interior, out, title='Passport'):
+def loyalty_card_a5(exterior, interior, out, title='Loyalty Card'):
     pages = [_centered(A5_LANDSCAPE, _rgb(p)) for p in (exterior, interior)]
     return _save(pages, out, title)
 
 
-def passport_a4(exterior, interior, out, title='Passport'):
+def loyalty_card_a4(exterior, interior, out, title='Loyalty Card'):
     pages = []
     for p in (exterior, interior):
         im = _rgb(p)
