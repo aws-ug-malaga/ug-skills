@@ -1,6 +1,6 @@
 ---
 name: loyalty-card-art
-description: Create a user group's points sticker (espeto, stamp, sello... any name and any picture) and its loyalty card, both the printable paper version and the images the app's 3D loyalty card uses, with this skill's scripts/art.py. Use when someone wants the loyalty card or sticker for a new year, a special loyalty card (Community Day...), a new group, a different point name or picture, their mascot on it, or any text changed. Uses the mascot made with the ug-mascot skill.
+description: Create a user group's points sticker (espeto, stamp, sello... any name and any picture) and its loyalty card, both the printable paper version and the CSS styles the app's admin panel takes for the 3D loyalty card, with this skill's scripts/art.py. Use when someone wants the loyalty card or sticker for a new year, a special loyalty card (Community Day...), a new group, a different point name or picture, their mascot on it, or any text changed. Uses the mascot made with the ug-mascot skill.
 ---
 
 # Loyalty card and points art
@@ -19,6 +19,8 @@ on a grid and writes three things into `groups/<group>/assets/`:
 | `<loyalty_card>_<year>_exterior.png` | Outside of the loyalty card, open: back cover left, front cover right. A5 landscape at 300 dpi, folds to A6 |
 | `<loyalty_card>_<year>_interior.png` | Inside of the loyalty card: the slots |
 | `<loyalty_card>_<year>_layout.json` | Where each slot is, for the app's 3D viewer |
+
+The `css` command packs the same art into two CSS files for the app (section 4).
 
 The same images go to the printer and to the app, so the paper loyalty card and the
 one people open in the app always match.
@@ -130,17 +132,35 @@ Iterate on art.json, not on the PNGs.
 
 ## 4. Put it in the app (3D loyalty card)
 
-- **New default design** (new year, new group): run `build` with
-  `--apply groups/<group>/group.json`. It points `theme.stampImage`,
-  `theme.loyaltyCardCover`, `theme.loyaltyCardInterior` and `theme.loyaltyCardLayout` to the
-  new files and syncs `loyaltyCard.slots` and `loyaltyCard.prizeSlots`. Loyalty cards from
-  earlier years without their own images will switch to the new look, so give
-  them their own images (next point).
-- **One loyalty card only** (an earlier year, a special loyalty card): don't use `--apply`.
-  When creating the loyalty card in the admin panel, fill in the stamp, outside and
-  inside file names.
-- The slot layout is one per group. If you change the number of slots, older
-  loyalty cards with a different number won't line up any more: say so first.
+The app gets each loyalty card's look from two CSS files made by this skill. The
+pictures and the slot layout go inside them, so nothing has to be deployed:
+
+```bash
+python3 ART css groups/<group>/art.json --year 2028 --year-color L
+```
+
+| File | What |
+| --- | --- |
+| `<loyalty_card>_<year>.css` | The loyalty card: outside, inside, number of slots, prize slots and where each slot is (Málaga: `cartilla_2028.css`) |
+| `<point>_<year>.css` | The stamp (Málaga: `espeto_2028.css`) |
+
+Give both files to the organiser and tell them: in the admin panel, when creating
+the loyalty card, upload them in "Estilo de la cartilla" / "Estilo del sello"
+("Loyalty card style" / "Stamp style"). The panel previews the loyalty card in 3D
+before saving. The slots and the prize slots come from the CSS, so a special
+loyalty card can have a different number of slots. A special loyalty card works
+the same way: run `css` with `--id community-day` and upload those files.
+
+Only the custom properties (`--lc-*`, `--st-*`) are read, and the pictures must be
+PNG `data:` URLs (the app refuses links to other sites). Don't edit the CSS by
+hand: change art.json and run `css` again. The format is documented at the top of
+`scripts/style.py`.
+
+**Group default design** (loyalty cards created without CSS, and the website): run
+`build` with `--apply groups/<group>/group.json`. It points `theme.stampImage`,
+`theme.loyaltyCardCover`, `theme.loyaltyCardInterior` and `theme.loyaltyCardLayout`
+to the new files and syncs `loyaltyCard.slots` and `loyaltyCard.prizeSlots`. This
+needs a deploy, and changes every loyalty card that has no style of its own.
 
 Try it without a backend:
 

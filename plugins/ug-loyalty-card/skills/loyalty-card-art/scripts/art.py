@@ -8,6 +8,7 @@ the app's 3D viewer needs, from one config file (groups/<group>/art.json).
       --set coverSubtitle="COMMUNITY DAY" --year-color B
   python3 scripts/art.py build ... --apply groups/malaga/group.json
   python3 scripts/art.py print groups/malaga/art.json --year 2027 --out print/   # + PDFs
+  python3 scripts/art.py css groups/malaga/art.json --year 2028   # + styles for the admin panel
 
 Everything is drawn on a grid as pixel art (Pillow only). The mascot and the stamp
 picture come from a ug-mascot spec (https://github.com/hugojm/ug-mascot) or any image.
@@ -25,6 +26,7 @@ sys.path.insert(0, HERE)
 from pixel import Canvas, col, text_width, unsupported  # noqa: E402
 import sources  # noqa: E402
 import printpdf  # noqa: E402
+import style  # noqa: E402
 
 BUILTIN = os.path.join(HERE, 'builtin.json')
 
@@ -472,7 +474,7 @@ def loyalty_card(cfg, out_prefix):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('command', choices=['check', 'build', 'stamp', 'loyalty-card', 'print'])
+    ap.add_argument('command', choices=['check', 'build', 'stamp', 'loyalty-card', 'print', 'css'])
     ap.add_argument('config', help='groups/<group>/art.json')
     ap.add_argument('--year', type=int)
     ap.add_argument('--year-color', help='palette key (O, L, R, B, Y...) or #RRGGBB')
@@ -497,10 +499,10 @@ def main():
     year = str(cfg['year'])
     suffix = f'_{args.id}' if args.id else ''
     made = {}
-    if args.command in ('build', 'stamp', 'print'):
+    if args.command in ('build', 'stamp', 'print', 'css'):
         name = cfg['files']['stamp'].format(point=point, year=year).replace('.png', f'{suffix}.png')
         made['stampImage'] = os.path.basename(stamp(cfg, os.path.join(out, name)))
-    if args.command in ('build', 'loyalty-card', 'print'):
+    if args.command in ('build', 'loyalty-card', 'print', 'css'):
         prefix = cfg['files']['loyaltyCard'].format(year=year).replace(f'_{year}', f'{suffix}_{year}')
         ext, inside, lay, layout = loyalty_card(cfg, os.path.join(out, prefix))
         made.update(loyaltyCardCover=os.path.basename(ext), loyaltyCardInterior=os.path.basename(inside))
@@ -518,6 +520,15 @@ def main():
         sheet = os.path.join(out, made['stampImage'].replace('.png', '_A4.pdf'))
         _, n, size = printpdf.sticker_sheet(os.path.join(out, made['stampImage']), sheet, f'{point} {year}')
         print(f'stickersA4: {sheet} ({n} per sheet, {size[0]}x{size[1]} mm each)')
+
+    if args.command == 'css':
+        title = fill(f"{cfg['texts']['coverTitle']} {cfg['texts']['coverSubtitle']} {year}", cfg)
+        cover, inside = (os.path.join(out, made[k]) for k in ('loyaltyCardCover', 'loyaltyCardInterior'))
+        print('loyaltyCardStyle:', style.loyalty_card_css(cfg, title, cover, inside, made['_layout'],
+                                                          os.path.join(out, prefix + '.css')))
+        stamp_png = os.path.join(out, made['stampImage'])
+        print('stampStyle:', style.stamp_css(cfg, fill(f'{{POINT}} {year}', cfg), stamp_png,
+                                             stamp_png.replace('.png', '.css')))
 
     if args.apply:
         with open(args.apply, encoding='utf-8') as f:
