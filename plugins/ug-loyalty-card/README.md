@@ -111,7 +111,7 @@ Ask your agent:
 
 > Our group is the Serverless meetup in Valencia, the points are oranges and here's our mascot.
 
-It follows the workflow in [`SKILL.md`](skills/loyalty-card-art/SKILL.md): ask → edit `art.json` → check → build → look at every PNG → put it in the app → print.
+It follows the workflow in [`SKILL.md`](skills/loyalty-card-art/SKILL.md): ask → edit `art.json` → check → build → look at every PNG → deliver a PDF, the two CSS styles and a preview page → print.
 
 You can also run the generator yourself:
 
@@ -122,7 +122,10 @@ python3 scripts/art.py check examples/malaga/art.json
 python3 scripts/art.py build examples/malaga/art.json --year 2028 --year-color L --out out/
 python3 scripts/art.py build examples/example/art.json --set slots=9 --set 'prizeSlots=[5,9]' --out out/
 python3 scripts/art.py print examples/malaga/art.json --year 2027 --out print/   # + PDFs to print
+python3 scripts/art.py deliver examples/malaga/art.json --year 2028 --year-color L --out out/   # PDF + CSS + preview
 ```
+
+`deliver` writes a 3-page PDF (outside, inside, stamp), a self-contained preview page with the 3D loyalty card, and two small CSS files, for example `cartilla_2028.css` (the loyalty card: outside, inside and where each slot is) and `espeto_2028.css` (the stamp). The pictures go inside, so these two files are all the [ug-platform](https://github.com/aws-ug-malaga/ug-platform) admin panel needs: upload them when you create the loyalty card and the app shows it with that look, no redeploy.
 
 A loyalty card is one small JSON file:
 
