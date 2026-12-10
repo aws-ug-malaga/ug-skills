@@ -412,7 +412,8 @@ def loyalty_card(cfg, out_prefix):
     c = Canvas(W, H, U, bg=col(k['paper']))
     n = cfg['slots']
     prizes = set(cfg['prizeSlots'])
-    cells = n + (1 if prizes else 0)
+    info_box = bool(prizes) and cfg.get('prizeInfoBox', True)  # the extra "there is a prize" cell
+    cells = n + (1 if info_box else 0)
     left_n = math.ceil(cells / 2)
     lpos, cw, ch = slot_grid(left_n, 0)
     rpos, _, _ = slot_grid(cells - left_n, PW + 1)
@@ -445,7 +446,7 @@ def loyalty_card(cfg, out_prefix):
     c.text_c(PW // 2, 268, fill(t['insideLeftFooter'], cfg), k['paperMuted'])
     c.text_c(PW + 1 + PW // 2, 268, fill(t['insideRightFooter'], cfg), k['accent'])
 
-    if prizes:
+    if info_box:
         bx, by = rpos[cells - left_n - 1]
         c.frame(bx, by, cw, ch, k['paperInk'], 1)
         c.sprite(bx + cw // 2 - 9, by + 10, gift, s=2)

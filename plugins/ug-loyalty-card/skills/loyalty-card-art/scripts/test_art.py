@@ -70,6 +70,16 @@ def main():
             sys.exit('FAIL: the slot layout in the CSS does not match the layout JSON')
         print('css layout ok')
 
+        # prizeInfoBox=false: no extra cell, the slots alone are split between the pages (12 -> 6 + 6).
+        nobox = os.path.join(out, 'nobox')
+        run('css', os.path.join(malaga, 'art.json'), '--year', '2027', '--set', 'slots=12',
+            '--set', 'prizeInfoBox=false', '--out', nobox)
+        nb = json.load(open(os.path.join(nobox, 'cartilla_2027_layout.json')))
+        left = sum(1 for x, _, _, _ in nb['slots'] if x < 50)
+        if len(nb['slots']) != 12 or left != 6:
+            sys.exit(f'FAIL: prizeInfoBox=false should give 12 slots split 6 + 6, got {len(nb["slots"])} ({left} left)')
+        print('prizeInfoBox=false ok: 12 slots, 6 + 6')
+
     with tempfile.TemporaryDirectory() as out:
         run('deliver', os.path.join(malaga, 'art.json'), '--year', '2027', '--year-color', 'O', '--out', out)
         with open(os.path.join(out, 'cartilla_2027.pdf'), 'rb') as f:
