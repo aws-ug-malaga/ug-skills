@@ -1,6 +1,6 @@
 {
   "name": "ug-loyalty-card",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Points stickers (espeto, stamp, sello... any name and any picture) and the yearly loyalty card for your user group: print-ready PNGs plus the images and slot layout the ug-platform app uses for its 3D loyalty card.",
   "author": {
     "name": "Fer (makinaone)",

@@ -80,6 +80,7 @@ Never ask what the prize is.
   "point": { "singular": "espeto", "plural": "espetos" },  // {POINT} {POINTS}
   "slots": 7,
   "prizeSlots": [4, 7],
+  "prizeInfoBox": true,                    // false: no extra "there is a prize" cell after the slots
   "year": 2027,                            // {YEAR}; usually passed with --year
   "yearColor": "O",
   "mascot": { "spec": "art/mascot.json", "sprite": "base", "outline": "#FFFFFF" },
